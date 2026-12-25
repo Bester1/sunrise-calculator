@@ -65,10 +65,61 @@
     z-index: 2;
   }
   body.globe-on #sun, body.globe-on .glow, body.globe-on .horizon { display: none; }
+  /* --- Top navigation bar --- */
+  .top-nav {
+    position: fixed; left: 0; right: 0; top: 0;
+    z-index: 9;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(7, 11, 22, .55);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    font-size: 13px;
+    color: #f4f1ea;
+  }
+  .top-nav .brand {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600; font-size: 15px;
+    color: #ffd7a8; text-decoration: none; letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .top-nav .brand:hover { color: #fff7e6; }
+  .top-nav .nav-links {
+    display: flex; gap: 4px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .top-nav .nav-links a {
+    color: rgba(255, 255, 255, .85); text-decoration: none;
+    padding: 6px 10px; border-radius: 999px;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .top-nav .nav-links a:hover,
+  .top-nav .nav-links a:focus-visible {
+    background: rgba(255, 255, 255, .08); color: #fff;
+    outline: none;
+  }
+  .top-nav .pill-eclipse {
+    background: rgba(255, 215, 168, .12);
+    border: 1px solid rgba(255, 215, 168, .34);
+    color: #ffd7a8 !important;
+    letter-spacing: .02em;
+  }
+  .top-nav .pill-eclipse:hover,
+  .top-nav .pill-eclipse:focus-visible {
+    background: rgba(255, 215, 168, .22);
+  }
+  .top-nav .nav-links a.is-active {
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+  }
+
   .wrap {
-    position: fixed; left: 18px; top: 18px; z-index: 6;
+    position: fixed; left: 18px; top: 62px; z-index: 6;
     width: min(360px, calc(100vw - 36px));
-    max-height: calc(100vh - 24px);
+    max-height: calc(100vh - 80px);
     overflow: auto;
     pointer-events: auto;
   }
@@ -163,6 +214,40 @@
   .seo-body ul, .seo-body ol { padding-left: 18px; }
   .seo-body li { margin: 4px 0; }
 
+  /* Tabbed drawer */
+  .seo.tabbed .tabs {
+    display: flex; gap: 2px; padding: 8px 4px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    margin-bottom: 10px;
+    position: sticky; top: 0;
+    background: rgba(10, 14, 26, .92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    z-index: 1;
+  }
+  .seo.tabbed .tab {
+    appearance: none; -webkit-appearance: none;
+    flex: 1; min-width: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    color: rgba(255, 255, 255, .7);
+    font: 600 11px Inter, system-ui, sans-serif;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 7px 6px; border-radius: 8px;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .seo.tabbed .tab:hover { color: #fff; background: rgba(255, 255, 255, .04); }
+  .seo.tabbed .tab.active {
+    background: rgba(255, 215, 168, .14);
+    border-color: rgba(255, 215, 168, .34);
+    color: #ffd7a8;
+  }
+  .seo.tabbed .tab-panel { display: none; }
+  .seo.tabbed .tab-panel.active { display: block; }
+  .seo.tabbed .tab-panel p { margin: 0 0 8px; color: rgba(244, 241, 234, .92); }
+  .seo.tabbed .tab-panel p.cities-list { line-height: 1.6; }
+  .seo.tabbed .tab-panel .ai-link { margin-top: 10px; }
+
   .month { margin-top: 12px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 10px; }
   .month h2 {
     font-family: "Space Grotesk", sans-serif;
@@ -232,6 +317,11 @@
   }
   .card-head, .card-titles { display: contents; }
 @media (max-width: 640px) {
+  .top-nav { padding: 8px 10px; font-size: 12px; }
+  .top-nav .brand { font-size: 14px; }
+  .top-nav .nav-links { gap: 2px; }
+  .top-nav .nav-links a { padding: 5px 8px; }
+
   #globe { height: 50vh; }
   .wrap.is-min ~ #globe, body.scene-full #globe { height: 100vh; }
   .wrap {
@@ -239,6 +329,24 @@
     width: auto; max-height: none; padding: 0;
   }
   .wrap.is-min { top: auto; }
+
+  /* Mobile: drawer becomes a bottom sheet triggered by top nav */
+  .seo.tabbed {
+    display: none;
+    position: fixed; left: 8px; right: 8px; bottom: 8px;
+    width: auto; max-width: none; max-height: 70vh;
+    z-index: 8;
+    border-radius: 16px;
+  }
+  .seo.tabbed.is-open { display: block; }
+  .seo.tabbed .seo-body { max-height: 56vh; }
+  .seo.tabbed .tabs { padding: 6px 4px 8px; }
+  body.has-overlay { overflow: hidden; }
+  body.has-overlay::after {
+    content: ""; position: fixed; inset: 0; z-index: 7;
+    background: rgba(2, 4, 10, .55);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
   .card {
     height: 100%; overflow: auto;
     border-radius: 18px 18px 0 0;
@@ -257,7 +365,6 @@
   .card-min { display: inline-flex; flex: none; margin-top: 4px; }
   .wrap.is-min .card > :not(.card-head) { display: none; }
   .wrap.is-min .city-bar { display: none; }
-  .seo { display: none; }
   h1 { font-size: 20px; }
   .count { font-size: 28px; }
   .pill .count { font-size: 16px; }
@@ -281,6 +388,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Sunrise time calculator | sunset, golden hour, day length","description":"Live sunrise and sunset times, golden hour, day length, and solar noon. Defaults to Johannesburg, with a page for each city.","url":"https://sunrisecalculator.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sunrisecalculator.com/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this sunrise calculator show?","acceptedAnswer":{"@type":"Answer","text":"It shows live sunrise time, sunset time, golden hour, day length, and solar noon for the selected place. Times are computed in your browser for the visitor's date using a standard sunrise zenith of 90.833 degrees."}},{"@type":"Question","name":"Why does the calculator default to Johannesburg?","acceptedAnswer":{"@type":"Answer","text":"The home page defaults to Johannesburg so you see times immediately. You can pick another city from the list or allow location to use your coordinates."}},{"@type":"Question","name":"What does golden hour mean here?","acceptedAnswer":{"@type":"Answer","text":"Golden hour on this site means the light from civil dawn to sunrise in the morning, and from sunset to civil dusk in the evening."}},{"@type":"Question","name":"What are day length and solar noon?","acceptedAnswer":{"@type":"Answer","text":"Day length is the time from sunrise to sunset. Solar noon is when the sun reaches its highest point in the sky for that day at the place's longitude."}}]},{"@type":"ImageObject","contentUrl":"https://sunrisecalculator.com/og-image.png"},{"@type":"WebApplication","name":"Sunrise Calculator","applicationCategory":"Utilities","offers":{"@type":"Offer","price":"0"},"url":"https://sunrisecalculator.com/","screenshot":"https://sunrisecalculator.com/og-image.png"}]}</script>
 </head>
 <body>
+<nav class="top-nav" aria-label="Primary">
+  <a class="brand" href="/">Sunrise Calculator</a>
+  <div class="nav-links">
+    <a href="golden-hour.html">Golden Hour</a>
+    <a class="pill-eclipse" href="/eclipse-2027/">2027 Eclipse</a>
+    <a class="nav-tab" href="#browse" data-tab="cities">Cities</a>
+    <a class="nav-tab" href="#browse" data-tab="articles">Articles</a>
+  </div>
+</nav>
 <div id="sky"></div>
 <canvas id="globe"></canvas>
 <div class="stars" id="stars"></div>
@@ -403,7 +519,6 @@
       </label>
       </div>
     </div>
-    <p class="golden-link"><a id="golden-link" href="golden-hour.html">Golden hour</a></p>
     <details class="fold" open>
       <summary>Times</summary>
     <div class="times">
@@ -445,25 +560,111 @@
       </div>
     </details>
   </section>
-<details class="seo" open>
-  <summary>Cities, FAQ, and articles</summary>
+
+
+</main>
+<details class="seo tabbed" id="browse" open>
+  <summary>Browse</summary>
   <div class="seo-body">
-    <p>Johannesburg sits at about 26.2°S, so there is a clear seasonal swing in sunrise and sunset. Summer is around December and winter around June. This page shows sunrise time, sunset time, golden hour, day length, and solar noon for Johannesburg, computed in your browser from the city's coordinates.</p>
-    <h2>FAQ</h2>
-    <ol><li><strong>What time is sunrise today?</strong> On 4 October 2026 in Johannesburg the sun rises at 05:44 and sets at 18:08 (SAST). If you allow location, the clock switches to your coordinates.</li><li><strong>When is sunrise in December in Johannesburg?</strong> On 21 December 2026 sunrise in Johannesburg is 05:12 and sunset is 18:59 (SAST).</li><li><strong>How long is the day in Johannesburg?</strong> On 4 October 2026 the day in Johannesburg lasts 12 hours 24 minutes. On 21 December 2026 it lasts 13 hours 47 minutes.</li></ol>
-    <h2>Cities</h2>
-    <p><a href="sunrise-accra.html">Accra</a>, <a href="sunrise-addis-ababa.html">Addis Ababa</a>, <a href="sunrise-algiers.html">Algiers</a>, <a href="sunrise-amsterdam.html">Amsterdam</a>, <a href="sunrise-antananarivo.html">Antananarivo</a>, <a href="sunrise-athens.html">Athens</a>, <a href="sunrise-auckland.html">Auckland</a>, <a href="sunrise-bangkok.html">Bangkok</a>, <a href="sunrise-barcelona.html">Barcelona</a>, <a href="sunrise-beijing.html">Beijing</a>, <a href="sunrise-bengaluru.html">Bengaluru</a>, <a href="sunrise-berlin.html">Berlin</a>, <a href="sunrise-bloemfontein.html">Bloemfontein</a>, <a href="sunrise-bogota.html">Bogotá</a>, <a href="sunrise-boston.html">Boston</a>, <a href="sunrise-brussels.html">Brussels</a>, <a href="sunrise-budapest.html">Budapest</a>, <a href="sunrise-buenos-aires.html">Buenos Aires</a>, <a href="sunrise-cairo.html">Cairo</a>, <a href="sunrise-cape-town.html">Cape Town</a>, <a href="sunrise-caracas.html">Caracas</a>, <a href="sunrise-casablanca.html">Casablanca</a>, <a href="sunrise-chicago.html">Chicago</a>, <a href="sunrise-colombo.html">Colombo</a>, <a href="sunrise-copenhagen.html">Copenhagen</a>, <a href="sunrise-dakar.html">Dakar</a>, <a href="sunrise-dar-es-salaam.html">Dar es Salaam</a>, <a href="sunrise-delhi.html">Delhi</a>, <a href="sunrise-denver.html">Denver</a>, <a href="sunrise-dhaka.html">Dhaka</a>, <a href="sunrise-dubai.html">Dubai</a>, <a href="sunrise-dublin.html">Dublin</a>, <a href="sunrise-durban.html">Durban</a>, <a href="sunrise-george.html">George</a>, <a href="sunrise-gqeberha.html">Gqeberha</a>, <a href="sunrise-hanoi.html">Hanoi</a>, <a href="sunrise-havana.html">Havana</a>, <a href="sunrise-hong-kong.html">Hong Kong</a>, <a href="sunrise-honolulu.html">Honolulu</a>, <a href="sunrise-houston.html">Houston</a>, <a href="sunrise-istanbul.html">Istanbul</a>, <a href="sunrise-jakarta.html">Jakarta</a>, <a href="sunrise-johannesburg.html">Johannesburg</a>, <a href="sunrise-kampala.html">Kampala</a>, <a href="sunrise-karachi.html">Karachi</a>, <a href="sunrise-kathmandu.html">Kathmandu</a>, <a href="sunrise-kinshasa.html">Kinshasa</a>, <a href="sunrise-kuala-lumpur.html">Kuala Lumpur</a>, <a href="sunrise-lagos.html">Lagos</a>, <a href="sunrise-lima.html">Lima</a>, <a href="sunrise-lisbon.html">Lisbon</a>, <a href="sunrise-london.html">London</a>, <a href="sunrise-los-angeles.html">Los Angeles</a>, <a href="sunrise-lusaka.html">Lusaka</a>, <a href="sunrise-madrid.html">Madrid</a>, <a href="sunrise-manila.html">Manila</a>, <a href="sunrise-maputo.html">Maputo</a>, <a href="sunrise-melbourne.html">Melbourne</a>, <a href="sunrise-mexico-city.html">Mexico City</a>, <a href="sunrise-miami.html">Miami</a>, <a href="sunrise-montevideo.html">Montevideo</a>, <a href="sunrise-montreal.html">Montréal</a>, <a href="sunrise-moscow.html">Moscow</a>, <a href="sunrise-mumbai.html">Mumbai</a>, <a href="sunrise-nairobi.html">Nairobi</a>, <a href="sunrise-new-york.html">New York</a>, <a href="sunrise-osaka.html">Osaka</a>, <a href="sunrise-oslo.html">Oslo</a>, <a href="sunrise-panama-city.html">Panama City</a>, <a href="sunrise-paris.html">Paris</a>, <a href="sunrise-perth.html">Perth</a>, <a href="sunrise-pietermaritzburg.html">Pietermaritzburg</a>, <a href="sunrise-prague.html">Prague</a>, <a href="sunrise-pretoria.html">Pretoria</a>, <a href="sunrise-quito.html">Quito</a>, <a href="sunrise-reykjavik.html">Reykjavík</a>, <a href="sunrise-rio-de-janeiro.html">Rio de Janeiro</a>, <a href="sunrise-riyadh.html">Riyadh</a>, <a href="sunrise-rome.html">Rome</a>, <a href="sunrise-san-francisco.html">San Francisco</a>, <a href="sunrise-santiago.html">Santiago</a>, <a href="sunrise-sao-paulo.html">São Paulo</a>, <a href="sunrise-seoul.html">Seoul</a>, <a href="sunrise-shanghai.html">Shanghai</a>, <a href="sunrise-singapore.html">Singapore</a>, <a href="sunrise-stellenbosch.html">Stellenbosch</a>, <a href="sunrise-stockholm.html">Stockholm</a>, <a href="sunrise-sydney.html">Sydney</a>, <a href="sunrise-taipei.html">Taipei</a>, <a href="sunrise-tehran.html">Tehran</a>, <a href="sunrise-tel-aviv.html">Tel Aviv</a>, <a href="sunrise-tokyo.html">Tokyo</a>, <a href="sunrise-toronto.html">Toronto</a>, <a href="sunrise-tunis.html">Tunis</a>, <a href="sunrise-vancouver.html">Vancouver</a>, <a href="sunrise-vienna.html">Vienna</a>, <a href="sunrise-warsaw.html">Warsaw</a>, <a href="sunrise-washington.html">Washington</a>, <a href="sunrise-wellington.html">Wellington</a>, <a href="sunrise-windhoek.html">Windhoek</a></p>
-    <p><a href="ai.html">AI-readable site summary</a></p>
-    <h2>Articles</h2>
-    <ul>
-      <li><a href="blog/longest-day-of-the-year.html">Longest day of the year</a></li>
-      <li><a href="blog/equinox-explained.html">Equinox explained</a></li>
-      <li><a href="blog/daylight-saving-time.html">When daylight saving time ends in 2026</a></li>
-      <li><a href="blog/golden-hour-photography.html">Golden hour for photos and weddings</a></li>
-    </ul>
+    <div class="tabs" role="tablist" aria-label="Browse cities, articles, and FAQ">
+      <button class="tab active" data-tab="cities" role="tab" aria-selected="true" type="button">Cities</button>
+      <button class="tab" data-tab="articles" role="tab" aria-selected="false" type="button">Articles</button>
+      <button class="tab" data-tab="faq" role="tab" aria-selected="false" type="button">FAQ</button>
+    </div>
+    <div class="tab-panels">
+      <div class="tab-panel active" data-tab="cities" role="tabpanel">
+        <p>Johannesburg sits at about 26.2°S, so there is a clear seasonal swing in sunrise and sunset. Summer is around December and winter around June. This page shows sunrise time, sunset time, golden hour, day length, and solar noon for Johannesburg, computed in your browser from the city's coordinates.</p>
+        <p class="cities-list"><a href="sunrise-accra.html">Accra</a>, <a href="sunrise-addis-ababa.html">Addis Ababa</a>, <a href="sunrise-algiers.html">Algiers</a>, <a href="sunrise-amsterdam.html">Amsterdam</a>, <a href="sunrise-antananarivo.html">Antananarivo</a>, <a href="sunrise-athens.html">Athens</a>, <a href="sunrise-auckland.html">Auckland</a>, <a href="sunrise-bangkok.html">Bangkok</a>, <a href="sunrise-barcelona.html">Barcelona</a>, <a href="sunrise-beijing.html">Beijing</a>, <a href="sunrise-bengaluru.html">Bengaluru</a>, <a href="sunrise-berlin.html">Berlin</a>, <a href="sunrise-bloemfontein.html">Bloemfontein</a>, <a href="sunrise-bogota.html">Bogotá</a>, <a href="sunrise-boston.html">Boston</a>, <a href="sunrise-brussels.html">Brussels</a>, <a href="sunrise-budapest.html">Budapest</a>, <a href="sunrise-buenos-aires.html">Buenos Aires</a>, <a href="sunrise-cairo.html">Cairo</a>, <a href="sunrise-cape-town.html">Cape Town</a>, <a href="sunrise-caracas.html">Caracas</a>, <a href="sunrise-casablanca.html">Casablanca</a>, <a href="sunrise-chicago.html">Chicago</a>, <a href="sunrise-colombo.html">Colombo</a>, <a href="sunrise-copenhagen.html">Copenhagen</a>, <a href="sunrise-dakar.html">Dakar</a>, <a href="sunrise-dar-es-salaam.html">Dar es Salaam</a>, <a href="sunrise-delhi.html">Delhi</a>, <a href="sunrise-denver.html">Denver</a>, <a href="sunrise-dhaka.html">Dhaka</a>, <a href="sunrise-dubai.html">Dubai</a>, <a href="sunrise-dublin.html">Dublin</a>, <a href="sunrise-durban.html">Durban</a>, <a href="sunrise-george.html">George</a>, <a href="sunrise-gqeberha.html">Gqeberha</a>, <a href="sunrise-hanoi.html">Hanoi</a>, <a href="sunrise-havana.html">Havana</a>, <a href="sunrise-hong-kong.html">Hong Kong</a>, <a href="sunrise-honolulu.html">Honolulu</a>, <a href="sunrise-houston.html">Houston</a>, <a href="sunrise-istanbul.html">Istanbul</a>, <a href="sunrise-jakarta.html">Jakarta</a>, <a href="sunrise-johannesburg.html">Johannesburg</a>, <a href="sunrise-kampala.html">Kampala</a>, <a href="sunrise-karachi.html">Karachi</a>, <a href="sunrise-kathmandu.html">Kathmandu</a>, <a href="sunrise-kinshasa.html">Kinshasa</a>, <a href="sunrise-kuala-lumpur.html">Kuala Lumpur</a>, <a href="sunrise-lagos.html">Lagos</a>, <a href="sunrise-lima.html">Lima</a>, <a href="sunrise-lisbon.html">Lisbon</a>, <a href="sunrise-london.html">London</a>, <a href="sunrise-los-angeles.html">Los Angeles</a>, <a href="sunrise-lusaka.html">Lusaka</a>, <a href="sunrise-madrid.html">Madrid</a>, <a href="sunrise-manila.html">Manila</a>, <a href="sunrise-maputo.html">Maputo</a>, <a href="sunrise-melbourne.html">Melbourne</a>, <a href="sunrise-mexico-city.html">Mexico City</a>, <a href="sunrise-miami.html">Miami</a>, <a href="sunrise-montevideo.html">Montevideo</a>, <a href="sunrise-montreal.html">Montréal</a>, <a href="sunrise-moscow.html">Moscow</a>, <a href="sunrise-mumbai.html">Mumbai</a>, <a href="sunrise-nairobi.html">Nairobi</a>, <a href="sunrise-new-york.html">New York</a>, <a href="sunrise-osaka.html">Osaka</a>, <a href="sunrise-oslo.html">Oslo</a>, <a href="sunrise-panama-city.html">Panama City</a>, <a href="sunrise-paris.html">Paris</a>, <a href="sunrise-perth.html">Perth</a>, <a href="sunrise-pietermaritzburg.html">Pietermaritzburg</a>, <a href="sunrise-prague.html">Prague</a>, <a href="sunrise-pretoria.html">Pretoria</a>, <a href="sunrise-quito.html">Quito</a>, <a href="sunrise-reykjavik.html">Reykjavík</a>, <a href="sunrise-rio-de-janeiro.html">Rio de Janeiro</a>, <a href="sunrise-riyadh.html">Riyadh</a>, <a href="sunrise-rome.html">Rome</a>, <a href="sunrise-san-francisco.html">San Francisco</a>, <a href="sunrise-santiago.html">Santiago</a>, <a href="sunrise-sao-paulo.html">São Paulo</a>, <a href="sunrise-seoul.html">Seoul</a>, <a href="sunrise-shanghai.html">Shanghai</a>, <a href="sunrise-singapore.html">Singapore</a>, <a href="sunrise-stellenbosch.html">Stellenbosch</a>, <a href="sunrise-stockholm.html">Stockholm</a>, <a href="sunrise-sydney.html">Sydney</a>, <a href="sunrise-taipei.html">Taipei</a>, <a href="sunrise-tehran.html">Tehran</a>, <a href="sunrise-tel-aviv.html">Tel Aviv</a>, <a href="sunrise-tokyo.html">Tokyo</a>, <a href="sunrise-toronto.html">Toronto</a>, <a href="sunrise-tunis.html">Tunis</a>, <a href="sunrise-vancouver.html">Vancouver</a>, <a href="sunrise-vienna.html">Vienna</a>, <a href="sunrise-warsaw.html">Warsaw</a>, <a href="sunrise-washington.html">Washington</a>, <a href="sunrise-wellington.html">Wellington</a>, <a href="sunrise-windhoek.html">Windhoek</a></p>
+      </div>
+      <div class="tab-panel" data-tab="articles" role="tabpanel">
+        <ul>
+<li><a href='/eclipse-2027/'>2027 solar eclipse calculator</a></li>
+          <li><a href="blog/longest-day-of-the-year.html">Longest day of the year</a></li>
+          <li><a href="blog/equinox-explained.html">Equinox explained</a></li>
+          <li><a href="blog/daylight-saving-time.html">When daylight saving time ends in 2026</a></li>
+          <li><a href="blog/golden-hour-photography.html">Golden hour for photos and weddings</a></li>
+        </ul>
+        <p class="ai-link"><a href="ai.html">AI-readable site summary</a></p>
+      </div>
+      <div class="tab-panel" data-tab="faq" role="tabpanel">
+        <ol><li><strong>What time is sunrise today?</strong> On 4 October 2026 in Johannesburg the sun rises at 05:44 and sets at 18:08 (SAST). If you allow location, the clock switches to your coordinates.</li><li><strong>When is sunrise in December in Johannesburg?</strong> On 21 December 2026 sunrise in Johannesburg is 05:12 and sunset is 18:59 (SAST).</li><li><strong>How long is the day in Johannesburg?</strong> On 4 October 2026 the day in Johannesburg lasts 12 hours 24 minutes. On 21 December 2026 it lasts 13 hours 47 minutes.</li></ol>
+      </div>
+    </div>
   </div>
 </details>
-</main>
+
+<script>
+(function () {
+  var drawer = document.querySelector(".seo.tabbed");
+  var tabs = document.querySelectorAll(".seo.tabbed .tab");
+  var panels = document.querySelectorAll(".seo.tabbed .tab-panel");
+  var navTabs = document.querySelectorAll(".top-nav .nav-tab");
+  if (!drawer || !tabs.length) return;
+
+  function setActive(name) {
+    var found = false;
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) found = true;
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle("active", p.dataset.tab === name);
+    });
+    navTabs.forEach(function (a) {
+      a.classList.toggle("is-active", a.dataset.tab === name);
+    });
+    if (!found) return;
+    if (!drawer.open) drawer.open = true;
+    var isMobile = window.matchMedia("(max-width: 640px)").matches;
+    document.body.classList.toggle("has-overlay", isMobile);
+    drawer.classList.toggle("is-open", isMobile);
+    var panel = drawer.querySelector('.tab-panel[data-tab="' + name + '"]');
+    if (panel) {
+      var body = drawer.querySelector(".seo-body");
+      if (body) body.scrollTop = 0;
+    }
+    if (!isMobile) {
+      drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      setActive(t.dataset.tab);
+    });
+  });
+
+  navTabs.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      setActive(a.dataset.tab);
+    });
+  });
+
+  // Close the mobile overlay when the backdrop or drawer summary is tapped
+  drawer.addEventListener("toggle", function () {
+    if (drawer.open) return;
+    var isMobile = window.matchMedia("(max-width: 640px)").matches;
+    if (isMobile) {
+      document.body.classList.remove("has-overlay");
+      drawer.classList.remove("is-open");
+    }
+  });
+
+  // Tap outside the drawer (on backdrop) closes the mobile sheet
+  document.addEventListener("click", function (e) {
+    if (!document.body.classList.contains("has-overlay")) return;
+    if (drawer.contains(e.target)) return;
+    if (e.target.closest(".top-nav .nav-tab")) return;
+    drawer.open = false;
+    document.body.classList.remove("has-overlay");
+    drawer.classList.remove("is-open");
+  });
+})();
+</script>
 <script>
 (function () {
   var btn = document.querySelector(".card-min");
@@ -724,8 +925,6 @@ function applyCity(slug, push) {
   if (nameEl) nameEl.textContent = c[0];
   const sel = document.getElementById("city-picker");
   if (sel && sel.value !== slug) sel.value = slug;
-  const gold = document.getElementById("golden-link");
-  if (gold) gold.href = "golden-hour.html?city=" + slug;
   const note = document.getElementById("note");
   if (note) note.textContent = "Times and the globe are set to " + c[0] + ".";
   if (push) {
