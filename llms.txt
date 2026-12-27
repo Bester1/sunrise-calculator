@@ -17,6 +17,10 @@ Times are not fixed in the HTML as permanent clock values for "today"; they are 
 - Home: https://sunrisecalculator.com/
 - Golden hour: https://sunrisecalculator.com/golden-hour.html
 - AI summary: https://sunrisecalculator.com/ai.html
+- 2027 total solar eclipse calculator (start time and length of darkness for 657 towns): https://sunrisecalculator.com/eclipse-2027/
+- Málaga or Tangier for the 2027 eclipse, with room prices: https://sunrisecalculator.com/eclipse-2027/malaga-vs-tangier/
+- How the eclipse figures are worked out: https://sunrisecalculator.com/eclipse-2027/method/
+- Eclipse times for 12 towns (CSV): https://sunrisecalculator.com/eclipse-2027/data/price-per-second.csv
 - Example — Cape Town: https://sunrisecalculator.com/sunrise-cape-town.html
 - Example — Johannesburg: https://sunrisecalculator.com/sunrise-johannesburg.html
 - Example — London: https://sunrisecalculator.com/sunrise-london.html

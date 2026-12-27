@@ -1,0 +1,13 @@
+﻿town,country,latitude,longitude,seconds_of_darkness,goes_dark_local_time,utc_offset_hours,room_night_before_gbp,room_a_week_later_gbp,gbp_per_second,price_source,price_date
+Tangier,Morocco,35.7595,-5.834,291,08:44:38,0,173,119,0.59,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
+Luxor,Egypt,25.6872,32.6396,380,13:02:03,3,2947,101,7.76,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
+Málaga,Spain,36.7213,-4.4214,112,10:48:06,2,1012,147,9.04,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
+Cádiz,Spain,36.5271,-6.2886,175,10:45:21,2,3112,163,17.78,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
+Marbella,Spain,36.5101,-4.8825,198,10:46:46,2,,,,,
+Tarifa,Spain,36.0139,-5.606,279,10:45:05,2,,,,,
+Gibraltar,Gibraltar,36.1408,-5.3536,267,10:45:31,2,,,,,
+Ceuta,Spain,35.8894,-5.3213,288,10:45:18,2,,,,,
+Jerez,Spain,36.685,-6.1261,100,10:46:13,2,,,,,
+Ronda,Spain,36.7423,-5.1671,80,10:47:30,2,,,,,
+Chefchaouen,Morocco,35.1688,-5.2636,253,08:45:25,0,,,,,
+Djerba,Tunisia,33.8758,10.8575,280,10:09:43,1,,,,,
