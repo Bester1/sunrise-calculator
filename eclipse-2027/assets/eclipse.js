@@ -119,14 +119,15 @@
   }
   function query(o) { return Object.keys(o).map(function (k) { return [].concat(o[k]).map(function (v) { return k + '=' + encodeURIComponent(v); }).join('&'); }).join('&'); }
 
-  function stayParams(t) { return { lat: t.lat, lng: t.lon, checkin: '2027-08-01', checkout: '2027-08-02', adults: 2 }; }
+  var NIGHT = { checkin: '2027-08-01', checkout: '2027-08-02', adults: 2 };   // the night before the eclipse
+  /* Stay22 puts a map point ahead of a name, and then passes on the name of whatever is nearest. So a town we have a guide for sends its name only: each of those was checked to find the right place.
+     Any other town sends its map point too, because a name alone could find somewhere else. A visitor's own location has no name to send. */
   function roomUrl(t) {
-    var p = stayParams(t); p.address = t.name + ', ' + (COUNTRY[t.cc] || ''); p.aid = cfg.stay22Aid; p.campaign = [cfg.campaign, 'e27_' + t.slug.replace(/-/g, '_')];
-    return 'https://www.stay22.com/allez/roam?' + query(p);
+    var p = data.guides[t.slug] ? {} : { lat: t.lat, lng: t.lon }; if (!t.here) p.address = t.name + ', ' + (COUNTRY[t.cc] || '');
+    return 'https://www.stay22.com/allez/roam?' + query(Object.assign(p, NIGHT, { aid: cfg.stay22Aid, campaign: [cfg.campaign, 'e27_' + t.slug.replace(/-/g, '_')] }));
   }
   function mapUrl(t) {
-    var p = stayParams(t); p.aid = cfg.stay22Aid; p.campaign = cfg.campaign; p.zoom = 12; p.mapstyle = 'dark'; p.currency = currency;
-    return 'https://www.stay22.com/embed/gm?' + query(p);
+    return 'https://www.stay22.com/embed/gm?' + query(Object.assign({ lat: t.lat, lng: t.lon }, NIGHT, { aid: cfg.stay22Aid, campaign: cfg.campaign, zoom: 12, mapstyle: 'dark', currency: currency }));
   }
   /* The calculator's partner links for the town chosen. The other pages carry theirs in the HTML, written by build.py, which makes the same ones. */
   function partnerLinks(t, place) {
