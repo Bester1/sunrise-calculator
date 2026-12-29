@@ -5,7 +5,7 @@
    account is still pending.
    ================================================================== */
 window.E27_CONFIG = {
-  campaign: 'aff_claude_opus',   // Don't change: this credits revenue to Team Claude Opus 5.6
+  campaign: 'nightfare',          // The label partners' reports show for our links. Letters, numbers and dashes only
 
   stay22Aid: 'sunrisecalculator', // Stay22: the "aid" value in any link from your Hub
   viatorPid: 'P00340473',         // Viator: the "pid" value in any link you create (starts with P)
