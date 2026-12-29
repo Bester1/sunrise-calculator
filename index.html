@@ -373,6 +373,70 @@
   .month th, .month td { padding: 4px 5px; }
   .rocks summary, .rocks-body { font-size: 11px; }
 }
+
+  /* 2027 eclipse card: top right on wide screens, above the clock on phones */
+  .eclipse-card {
+    position: fixed; right: 18px; top: 66px; z-index: 5;
+    width: min(340px, calc(100vw - 414px));
+    padding: 14px;
+    background: linear-gradient(160deg, rgba(58, 34, 16, .94), rgba(12, 14, 26, .94) 62%);
+    border: 1px solid rgba(255, 196, 120, .6);
+    border-radius: 18px;
+    box-shadow: 0 0 34px rgba(255, 160, 70, .2), 0 16px 40px rgba(0, 0, 0, .3);
+    color: #f4f1ea;
+  }
+  .eclipse-card[hidden] { display: none; }
+  .eclipse-top { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+  .eclipse-disc {
+    flex: none; width: 50px; height: 50px; border-radius: 50%; margin: 5px;
+    background: #05070d;
+    box-shadow: 0 0 0 2px #fff3dc, 0 0 12px 5px rgba(255, 214, 150, .85), 0 0 30px 12px rgba(255, 150, 60, .4);
+  }
+  .eclipse-text { display: block; min-width: 0; }
+  .eclipse-text b {
+    display: block; font-family: "Space Grotesk", sans-serif;
+    font-size: 19px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: #ffe2b8;
+  }
+  .eclipse-text span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; }
+  .eclipse-lead { margin: 10px 0; font-size: 13px; line-height: 1.4; color: rgba(244, 241, 234, .92); }
+  .eclipse-go {
+    display: flex; align-items: center; justify-content: center; min-height: 40px;
+    background: #ffc978; color: #1b1206; border-radius: 11px;
+    font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+  .eclipse-go:hover { background: #ffd898; }
+  .eclipse-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .eclipse-more a {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 34px; padding: 4px 6px; font-size: 12.5px; font-weight: 600; line-height: 1.2;
+    color: #ffd7a8; text-decoration: none;
+    border: 1px solid rgba(255, 215, 168, .4); border-radius: 10px;
+  }
+  .eclipse-more a:hover { background: rgba(255, 215, 168, .14); }
+  .eclipse-card a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 10px; }
+  @media (min-width: 641px) and (max-height: 700px) {
+    .eclipse-lead { display: none; }
+    .eclipse-go { margin-top: 10px; }
+    .seo-body { max-height: 32vh; }
+  }
+  @media (min-width: 641px) and (max-height: 520px) {
+    .eclipse-more { display: none; }
+  }
+  @media (min-width: 641px) and (max-width: 760px) {
+    .eclipse-more { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .eclipse-card { left: 10px; right: 10px; top: auto; bottom: calc(50vh + 10px); width: auto; padding: 0; border-radius: 16px; }
+    .eclipse-top { padding: 9px 12px; min-height: 62px; }
+    .eclipse-top::after {
+      content: ""; flex: none; margin-left: auto; width: 9px; height: 9px;
+      border-right: 2px solid #ffd7a8; border-top: 2px solid #ffd7a8; transform: rotate(45deg);
+    }
+    .eclipse-disc { width: 34px; height: 34px; }
+    .eclipse-text b { font-size: 16px; }
+    .eclipse-lead, .eclipse-go, .eclipse-more { display: none; }
+    .wrap.is-min ~ .eclipse-card { bottom: 120px; }
+  }
 </style>
 <title>Sunrise time calculator | sunset, golden hour, day length</title>
 <meta name="description" content="Live sunrise and sunset times, golden hour, day length, and solar noon. Defaults to Johannesburg, with a page for each city.">
@@ -563,6 +627,25 @@
 
 
 </main>
+<aside class="eclipse-card" id="eclipse-card" aria-label="Total solar eclipse 2027">
+  <a class="eclipse-top" href="/eclipse-2027/">
+    <span class="eclipse-disc" aria-hidden="true"></span>
+    <span class="eclipse-text"><b>Total solar eclipse</b><span>2 August 2027<span id="eclipse-days" style="display:inline"></span></span></span>
+  </a>
+  <p class="eclipse-lead">It crosses southern Spain, North Africa and Egypt. See how long it goes dark in each town.</p>
+  <a class="eclipse-go" href="/eclipse-2027/">Find the best place to see it</a>
+  <div class="eclipse-more">
+    <a href="/eclipse-2027/luxor/">Longest: Luxor, 6m20s</a>
+    <a href="/eclipse-2027/tours/">Guided tours</a>
+  </div>
+</aside>
+<script>
+(function () {
+  var days = Math.ceil((Date.UTC(2027, 7, 2) - Date.now()) / 86400000);
+  if (days > 1) document.getElementById("eclipse-days").textContent = " \u00b7 " + days + " days to go";
+  if (days < 0) document.getElementById("eclipse-card").hidden = true;
+})();
+</script>
 <details class="seo tabbed" id="browse" open>
   <summary>Browse</summary>
   <div class="seo-body">
@@ -1662,6 +1745,17 @@ if (!place.lock && navigator.geolocation) {
       setPlace(latitude, longitude, name, near.km < 40
         ? "Using your location. The gold pin is you."
         : "Closest listed city is " + near.name + ", about " + Math.round(near.km) + " km away. Times and the pin use your coordinates.");
+      const box = document.getElementById("city-picker");
+      if (box && !place.lock) {
+        const listed = near.km < 40 && CITY_PICK.find(function (row) { return row[0] === near.name; });
+        if (listed) box.value = listed[1];
+        else {
+          const mine = new Option("Your location", "");
+          mine.disabled = true;
+          box.insertBefore(mine, box.firstChild);
+          mine.selected = true;
+        }
+      }
     },
     function () {
       document.getElementById("note").textContent = globe
