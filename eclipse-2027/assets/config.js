@@ -1,8 +1,7 @@
 /* ==================================================================
-   THE ONLY FILE TO EDIT BEFORE LAUNCH.
-   Paste each ID between the quotes and save. A partner whose ID is
-   blank doesn't appear on the live site, so nothing breaks if one
-   account is still pending.
+   Partner IDs. The links are written into the pages from this file,
+   so rebuild the pages after changing an ID here. A partner whose ID
+   is blank gets no links, so nothing breaks if an account is pending.
    ================================================================== */
 window.E27_CONFIG = {
   campaign: 'nightfare',          // The label partners' reports show for our links. Letters, numbers and dashes only
