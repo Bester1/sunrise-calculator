@@ -52,7 +52,7 @@ input, select { width: 100%; font: 400 17px Inter, system-ui, sans-serif; color:
 .warn { border-left: 3px solid #ffd27a; padding: 2px 0 2px 12px; }
 .near { list-style: none; padding: 0; margin: 0 0 14px; } .near li { padding: 3px 0; color: var(--soft); }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 10px; }
-.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.3; min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; }
 .btn:hover { background: #1b2740; } .btn.main { background: #ffd27a; border-color: #ffd27a; color: #221500; } .btn.main:hover { background: #ffe2a8; color: #221500; }
 .maphold .small { display: block; }
 .maphold iframe { width: 100%; height: 440px; border: 0; border-radius: 14px; background: #162033; }
@@ -90,7 +90,6 @@ ul.list { padding-left: 20px; margin: 0 0 14px; max-width: 68ch; } ul.list li { 
 footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--soft); font-size: 14px; } footer p { max-width: 90ch; }
 @media (max-width: 960px) { .duel.three { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
-  .btn { white-space: normal; justify-content: center; text-align: center; line-height: 1.3; }
   table.vs { font-size: 15px; line-height: 1.4; } table.vs th, table.vs td { padding: 9px 8px 9px 0; } table.vs thead th { font-size: 16px; }
   .duel { grid-template-columns: 1fr; } .calc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "form" "result" "money"; gap: 18px; } #result { border-top: 1px solid var(--line); padding-top: 18px; } .card { padding: 18px; } .hero { padding-top: 30px; } .hero::before { width: 260px; height: 260px; right: -96px; top: -96px; opacity: .55; }
   .facts div { grid-template-columns: 104px 1fr; } .bar { grid-template-columns: 74px 1fr; }
