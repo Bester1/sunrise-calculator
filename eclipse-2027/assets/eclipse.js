@@ -125,6 +125,11 @@
     var p = stayParams(t); p.address = t.name + ', ' + (COUNTRY[t.cc] || ''); p.aid = cfg.stay22Aid; p.campaign = [cfg.campaign, 'e27_' + t.slug.replace(/-/g, '_')];
     return 'https://www.stay22.com/allez/roam?' + query(p);
   }
+  /* The TourRadar setting is either the utm_source value or a whole link copied from TourRadar, whose parameters are kept exactly as given. */
+  function tourUrl(id) {
+    var q = cfg.tourRadarPartner.replace(/^.*\?/, ''); if (q.indexOf('=') < 0) q = query({ utm_source: q });
+    return 'https://www.tourradar.com/t/' + id + '?' + q + (/(^|&)utm_campaign=/.test(q) ? '' : '&' + query({ utm_campaign: cfg.campaign }));
+  }
   function mapUrl(t) {
     var p = stayParams(t); p.aid = cfg.stay22Aid; p.campaign = cfg.campaign; p.zoom = 12; p.mapstyle = 'dark'; p.currency = currency;
     return 'https://www.stay22.com/embed/gm?' + query(p);
@@ -320,8 +325,9 @@
     initCalculator(); tips();
     all('[data-book]').forEach(function (n) { var t = find(n.getAttribute('data-book')), b = t && bookingBlock(t, n.getAttribute('data-place') || 'guide'); if (b) n.appendChild(b); });
     all('[data-tour]').forEach(function (n) {
-      if (cfg.tourRadarPartner) n.appendChild(el('a', { class: 'btn', href: 'https://www.tourradar.com/t/' + n.getAttribute('data-tour') + '?' + query({ utm_source: cfg.tourRadarPartner, utm_campaign: cfg.campaign }), target: '_blank', rel: 'sponsored nofollow noopener', 'data-partner': 'tourradar', 'data-place': 'tours', text: 'See dates' }));
-      else if (preview) n.appendChild(el('span', { class: 'btn off', text: 'See dates (needs TourRadar ID)' }));
+      var label = n.getAttribute('data-text') || 'See dates';
+      if (cfg.tourRadarPartner) n.appendChild(el('a', { class: 'btn', href: tourUrl(n.getAttribute('data-tour')), target: '_blank', rel: 'sponsored nofollow noopener', 'data-partner': 'tourradar', 'data-place': 'tours', text: label }));
+      else if (preview) n.appendChild(el('span', { class: 'btn off', text: label + ' (needs TourRadar ID)' }));
     });
     all('[data-contact]').forEach(function (n) { if (cfg.contactEmail) n.appendChild(el('a', { href: 'mailto:' + cfg.contactEmail, text: cfg.contactEmail })); else if (preview) n.textContent = '[contact email needed in config.js]'; else n.parentNode.hidden = true; });
     var missing = [['Stay22', cfg.stay22Aid], ['Viator', cfg.viatorPid], ['Discover Cars', cfg.discoverCarsId], ['TourRadar', cfg.tourRadarPartner], ['contact email', cfg.contactEmail]].filter(function (p) { return !p[1]; }).map(function (p) { return p[0]; });

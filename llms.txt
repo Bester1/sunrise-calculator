@@ -19,6 +19,9 @@ Times are not fixed in the HTML as permanent clock values for "today"; they are 
 - AI summary: https://sunrisecalculator.com/ai.html
 - 2027 total solar eclipse calculator (start time and length of darkness for 657 towns): https://sunrisecalculator.com/eclipse-2027/
 - Málaga or Tangier for the 2027 eclipse, with room prices: https://sunrisecalculator.com/eclipse-2027/malaga-vs-tangier/
+- Luxor or Tangier for the 2027 eclipse: https://sunrisecalculator.com/eclipse-2027/luxor-vs-tangier/
+- Cádiz, Tarifa or Gibraltar for the 2027 eclipse: https://sunrisecalculator.com/eclipse-2027/cadiz-tarifa-or-gibraltar/
+- Staying in Seville for the 2027 eclipse, which is outside the path: https://sunrisecalculator.com/eclipse-2027/seville-or-cadiz/
 - How the eclipse figures are worked out: https://sunrisecalculator.com/eclipse-2027/method/
 - Eclipse times for 12 towns (CSV): https://sunrisecalculator.com/eclipse-2027/data/price-per-second.csv
 - Example — Cape Town: https://sunrisecalculator.com/sunrise-cape-town.html

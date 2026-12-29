@@ -72,7 +72,8 @@ th, td { text-align: left; padding: 11px 20px 11px 0; border-top: 1px solid var(
 thead th { border-top: 0; color: var(--soft); font-weight: 500; font-size: 14px; } .num { text-align: right; } td.keep { white-space: nowrap; } td.act { padding-right: 0; }
 .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .duel .card { border-top: 4px solid var(--orange); } .duel .card.cool { border-top-color: var(--blue); }
-.duel h2 { margin-bottom: 4px; }
+.duel h2 { margin-bottom: 4px; } .duel h3 { font-size: 22px; margin: 0 0 4px; } .duel.three { grid-template-columns: repeat(3, 1fr); }
+table.vs { table-layout: fixed; max-width: 860px; } table.vs thead td { border-top: 0; } table.vs tr > :first-child { width: 32%; } table.vs thead th { font: 600 20px var(--head); color: var(--ink); } table.vs tbody th { color: var(--soft); font-weight: 400; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0; margin: 18px 0 0; list-style: none; }
 .grid a { display: block; height: 100%; padding: 15px 17px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: var(--ink); }
 .grid a:hover { border-color: var(--link); } .grid strong { display: block; font: 600 18px var(--head); } .grid span { color: var(--soft); font-size: 15px; }
@@ -86,7 +87,9 @@ figure { margin: 20px 0 0; } figcaption { color: var(--soft); font-size: 14px; m
 ul.list { padding-left: 20px; margin: 0 0 14px; max-width: 68ch; } ul.list li { margin: 7px 0; }
 .tip { position: fixed; z-index: 20; max-width: 290px; background: #f4f1ea; color: #10131c; font-size: 14px; line-height: 1.4; padding: 8px 11px; border-radius: 8px; pointer-events: none; }
 footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--soft); font-size: 14px; } footer p { max-width: 90ch; }
+@media (max-width: 960px) { .duel.three { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
+  table.vs { font-size: 15px; line-height: 1.4; } table.vs th, table.vs td { padding: 9px 8px 9px 0; } table.vs thead th { font-size: 16px; }
   .duel { grid-template-columns: 1fr; } .calc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "form" "result" "money"; gap: 18px; } #result { border-top: 1px solid var(--line); padding-top: 18px; } .card { padding: 18px; } .hero { padding-top: 30px; } .hero::before { width: 260px; height: 260px; right: -96px; top: -96px; opacity: .55; }
   .facts div { grid-template-columns: 104px 1fr; } .bar { grid-template-columns: 74px 1fr; }
   table.stack thead { position: absolute; left: -9999px; } table.stack tr { display: block; border-top: 1px solid var(--line); padding: 12px 0; } table.stack th[scope=row] { display: block; border: 0; padding: 0 0 4px; font: 600 19px var(--head); }
