@@ -1,13 +1,24 @@
-﻿town,country,latitude,longitude,seconds_of_darkness,goes_dark_local_time,utc_offset_hours,room_night_before_gbp,room_a_week_later_gbp,gbp_per_second,price_source,price_date
-Tangier,Morocco,35.7595,-5.834,291,08:44:38,0,173,119,0.59,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
-Luxor,Egypt,25.6872,32.6396,380,13:02:03,3,2947,101,7.76,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
-Málaga,Spain,36.7213,-4.4214,112,10:48:06,2,1012,147,9.04,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
-Cádiz,Spain,36.5271,-6.2886,175,10:45:21,2,3112,163,17.78,https://local-hotel.com/notes/eclipse-2027-where-to-stay,21 December 2026
-Marbella,Spain,36.5101,-4.8825,198,10:46:46,2,,,,,
-Tarifa,Spain,36.0139,-5.606,279,10:45:05,2,,,,,
-Gibraltar,Gibraltar,36.1408,-5.3536,267,10:45:31,2,,,,,
-Ceuta,Spain,35.8894,-5.3213,288,10:45:18,2,,,,,
-Jerez,Spain,36.685,-6.1261,100,10:46:13,2,,,,,
-Ronda,Spain,36.7423,-5.1671,80,10:47:30,2,,,,,
-Chefchaouen,Morocco,35.1688,-5.2636,253,08:45:25,0,,,,,
-Djerba,Tunisia,33.8758,10.8575,280,10:09:43,1,,,,,
+﻿town,country,latitude,longitude,seconds_of_darkness,goes_dark_local_time,utc_offset_hours,average_room_august_2026_eur,eur_per_second,price_source,price_last_updated
+Tangier,Morocco,35.7595,-5.834,291,08:44:38,0,,,,
+Málaga,Spain,36.7213,-4.4214,112,10:48:06,2,163.05,1.46,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Marbella,Spain,36.5101,-4.8825,198,10:46:46,2,377.8,1.91,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Cádiz,Spain,36.5271,-6.2886,175,10:45:21,2,181.49,1.04,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Tarifa,Spain,36.0139,-5.606,279,10:45:05,2,221.28,0.79,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Gibraltar,Gibraltar,36.1408,-5.3536,267,10:45:31,2,,,,
+Ceuta,Spain,35.8894,-5.3213,288,10:45:18,2,101.11,0.35,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Jerez,Spain,36.685,-6.1261,100,10:46:13,2,107.08,1.07,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Ronda,Spain,36.7423,-5.1671,80,10:47:30,2,105.48,1.32,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Chefchaouen,Morocco,35.1688,-5.2636,253,08:45:25,0,,,,
+Djerba,Tunisia,33.8758,10.8575,280,10:09:43,1,,,,
+Luxor,Egypt,25.6872,32.6396,380,13:02:03,3,,,,
+Melilla,Spain,35.2937,-2.9383,273,10:48:11,2,92.9,0.34,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Algeciras,Spain,36.1333,-5.4505,267,10:45:24,2,92.79,0.35,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Fuengirola,Spain,36.54,-4.6247,191,10:47:08,2,135.78,0.71,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Benalmádena,Spain,36.5961,-4.5727,172,10:47:23,2,192.24,1.12,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Arcos,Spain,36.7507,-5.8106,44,10:47:04,2,51.1,1.16,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+El Puerto de Santa María,Spain,36.5939,-6.233,149,10:45:39,2,175.63,1.18,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Chiclana,Spain,36.4198,-6.1437,209,10:45:11,2,264.05,1.26,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Torremolinos,Spain,36.6204,-4.4998,163,10:47:33,2,208.5,1.28,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Roquetas de Mar,Spain,36.7642,-2.6147,96,10:50:27,2,183.45,1.91,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Estepona,Spain,36.4276,-5.1459,218,10:46:16,2,418.05,1.92,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
+Nerja,Spain,36.7528,-3.8744,97,10:48:53,2,201.72,2.08,"Prepared by Sunrise Calculator using data extracted from the INE website: www.ine.es (CC BY 4.0). Provisional, before tax, not an eclipse price",22 December 2026
