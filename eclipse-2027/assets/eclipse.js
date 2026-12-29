@@ -180,7 +180,7 @@
     return (hit ? [hit] : []).concat(head, rest).slice(0, 8);
   }
   var currency = 'GBP';
-  function convert(gbp, cur) { return gbp * (cur === 'GBP' ? 1 : data.prices.fx[cur]); }
+  function convert(eur, cur) { return eur * (cur === 'EUR' ? 1 : data.prices.fx[cur]); }   // room prices are kept in euros, as INE publishes them
 
   function calendar(t, r) {
     var z = function (ut) { var s = Math.round(ut * 3600); return '20270802T' + pad(Math.floor(s / 3600)) + pad(Math.floor(s % 3600 / 60)) + pad(s % 60) + 'Z'; };
@@ -215,17 +215,17 @@
       out.appendChild(el('p', { text: (r.cover > 0.995 ? 'More than 99' : Math.round(r.cover * 100)) + '% of the Sun is covered at most, at ' + clock(r.max, t.off) + ' local time. ' + (r.cover > 0.9 ? 'The light dims, but it doesn’t go dark and you won’t see the corona. ' : '') + 'Keep eclipse glasses on the whole time.' }));
     }
     /* Price */
-    var ref = data.prices.rows, own = ref.filter(function (p) { return p.slug === t.slug; })[0], priceBox = el('div', { class: 'pricebox' });
+    var own = data.prices.rows.filter(function (p) { return p.slug === t.slug; })[0], usual = own && convert(own.eur, currency), priceBox = el('div', { class: 'pricebox' });
     if (sec > 0 && input > 0) {
-      var per = input / sec, gbp = per / (currency === 'GBP' ? 1 : data.prices.fx[currency]);
-      priceBox.appendChild(el('p', { class: 'big' }, el('b', { text: money(per, currency) }), ' a second at your price'));
-      var cheaper = ref.filter(function (p) { return p.perSecond > gbp; }).map(function (p) { return p.name; }), dearer = ref.filter(function (p) { return p.perSecond <= gbp; }).map(function (p) { return p.name; });
-      var list = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
-      priceBox.appendChild(el('p', { class: 'small', text: (cheaper.length ? 'Better value per second than a typical cheapest room in ' + list(cheaper) + '. ' : '') + (dearer.length ? 'Worse than ' + list(dearer) + '.' : '') }));
+      priceBox.appendChild(el('p', { class: 'big' }, el('b', { text: money(input / sec, currency) }), ' a second at your price'));
+      if (own) {
+        var x = input / usual, than = ' the average hotel room here in ' + data.prices.month + ', which was ' + money(usual, currency, true) + ' before tax.';
+        priceBox.appendChild(el('p', { text: x > 1.05 ? 'That’s ' + (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + ' times' + than : 'That’s ' + (x < 0.95 ? 'less than' : 'about the same as') + than }));
+      }
     } else if (sec > 0 && own) {
-      priceBox.appendChild(el('p', { class: 'big' }, el('b', { text: money(convert(own.night, currency) / sec, currency) }), ' a second'));
-      priceBox.appendChild(el('p', { text: 'That’s for a typical cheapest room here, at ' + money(convert(own.night, currency), currency, true) + ' for the night before.' }));
-      priceBox.appendChild(el('p', { class: 'small', text: 'Source: Local Hotel, ' + data.prices.updated + '. Been quoted something else? Enter it above.' }));
+      priceBox.appendChild(el('p', { class: 'big' }, el('b', { text: money(usual / sec, currency) }), ' a second in a normal August'));
+      priceBox.appendChild(el('p', { text: 'Hotels here took an average of ' + money(usual, currency, true) + ' a night in ' + data.prices.month + ', before tax. Expect to pay more for the eclipse.' }));
+      priceBox.appendChild(el('p', { class: 'small', text: 'Source: INE, Spain’s statistics office. Been quoted a price? Enter it above to compare.' }));
     } else if (sec > 0) priceBox.appendChild(el('p', { class: 'small', text: 'Enter a price you’ve been quoted to see what each second costs.' }));
     if (priceBox.childNodes.length) side.appendChild(priceBox);
     /* Better places nearby */
@@ -263,9 +263,9 @@
     return out.sort(function (a, b) { return a.d - b.d; });
   }
   var current = null;
-  function choose(t, scroll) {
+  function choose(t, scroll, first) {
     current = t; $('#town').value = t.name; closeList(); render(t);
-    if (!t.here) { try { history.replaceState(null, '', '?town=' + t.slug); } catch (e) { /* file:// */ } }
+    if (!t.here && !first) { try { history.replaceState(null, '', '?town=' + t.slug); } catch (e) { /* file:// */ } }
     if (scroll) $('#result').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   var active = -1, shown = [];
@@ -285,7 +285,7 @@
     li.forEach(function (n, k) { n.setAttribute('aria-selected', k === active ? 'true' : 'false'); }); $('#town').setAttribute('aria-activedescendant', 'opt' + active);
   }
   function setCurrency(c) {
-    currency = c; all('[data-gbp]').forEach(function (n) { n.textContent = money(convert(parseFloat(n.getAttribute('data-gbp')), c), c, n.hasAttribute('data-whole')); });
+    currency = c; all('[data-eur]').forEach(function (n) { n.textContent = money(convert(parseFloat(n.getAttribute('data-eur')), c), c, n.hasAttribute('data-whole')); });
     all('.cur button').forEach(function (b) { b.setAttribute('aria-pressed', b.value === c ? 'true' : 'false'); }); var s = $('#currency'); if (s) s.value = c;
   }
   function initCalculator() {
@@ -310,7 +310,7 @@
         choose({ name: 'Your location', cc: best.cc, lat: c.latitude, lon: c.longitude, off: best.off, slug: 'my-location', here: true });
       }, function () { btn.textContent = 'Couldn’t get your location'; }, { timeout: 10000 });
     });
-    choose(find(new URLSearchParams(location.search).get('town')) || bySlug.malaga);
+    choose(find(new URLSearchParams(location.search).get('town')) || bySlug.malaga, false, true);   // the address stays as it arrived, so the visit is counted under its campaign
   }
   function tips() {
     var tip = el('div', { class: 'tip', role: 'status', hidden: '' }); document.body.appendChild(tip);
