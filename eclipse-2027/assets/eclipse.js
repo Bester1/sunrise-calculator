@@ -130,11 +130,11 @@
   }
   /* The calculator's partner links for the town chosen. The other pages carry theirs in the HTML, written by build.py, which makes the same ones. */
   function partnerLinks(t, place) {
-    var out = [], car = t.slug in PAGES.cars ? PAGES.cars[t.slug] : PAGES.carsByCountry[t.cc];
+    var out = [], own = t.slug in PAGES.cars, car = own ? PAGES.cars[t.slug] : PAGES.carsByCountry[t.cc], guide = data.guides[t.slug], here = t.here ? ' near you' : ' in ' + (guide ? guide[1] : t.name);
     function add(who, label, href) { if (IDS[who]) out.push(el('a', { class: 'btn' + (who === 'stay22' ? ' main' : ''), href: href, target: '_blank', rel: 'sponsored nofollow noopener', 'data-partner': who, 'data-place': place, text: label })); }
-    add('stay22', 'See live room prices', roomUrl(t));
-    if (PAGES.viator[t.slug]) add('viator', 'Day trips and tours', 'https://www.viator.com/' + PAGES.viator[t.slug] + '?' + query({ pid: cfg.viatorPid, mcid: cfg.viatorMcid, medium: 'link', campaign: cfg.campaign.replace(/_/g, '-') }));
-    if (car) add('discovercars', 'Hire a car', 'https://www.discovercars.com/' + car + '?' + query({ a_aid: cfg.discoverCarsId }));
+    add('stay22', 'See live room prices' + here, roomUrl(t));
+    if (PAGES.viator[t.slug]) add('viator', 'Day trips and tours' + here, 'https://www.viator.com/' + PAGES.viator[t.slug] + '?' + query({ pid: cfg.viatorPid, mcid: cfg.viatorMcid, medium: 'link', campaign: cfg.campaign.replace(/_/g, '-') }));
+    if (car) add('discovercars', 'Hire a car' + (own ? here : ' in ' + COUNTRY[t.cc]), 'https://www.discovercars.com/' + car + '?' + query({ a_aid: cfg.discoverCarsId }));
     return out;
   }
   function bookingBlock(t, place) {

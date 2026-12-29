@@ -88,6 +88,7 @@ ul.list { padding-left: 20px; margin: 0 0 14px; max-width: 68ch; } ul.list li { 
 footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--soft); font-size: 14px; } footer p { max-width: 90ch; }
 @media (max-width: 960px) { .duel.three { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
+  .btn { white-space: normal; justify-content: center; text-align: center; line-height: 1.3; }
   table.vs { font-size: 15px; line-height: 1.4; } table.vs th, table.vs td { padding: 9px 8px 9px 0; } table.vs thead th { font-size: 16px; }
   .duel { grid-template-columns: 1fr; } .calc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "form" "result" "money"; gap: 18px; } #result { border-top: 1px solid var(--line); padding-top: 18px; } .card { padding: 18px; } .hero { padding-top: 30px; } .hero::before { width: 260px; height: 260px; right: -96px; top: -96px; opacity: .55; }
   .facts div { grid-template-columns: 104px 1fr; } .bar { grid-template-columns: 74px 1fr; }
