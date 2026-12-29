@@ -92,8 +92,7 @@
   var COUNTRY = { ES: 'Spain', GI: 'Gibraltar', PT: 'Portugal', MA: 'Morocco', DZ: 'Algeria', TN: 'Tunisia', LY: 'Libya', EG: 'Egypt', SD: 'Sudan', SA: 'Saudi Arabia', YE: 'Yemen', SO: 'Somalia', GB: 'United Kingdom', IE: 'Ireland', FR: 'France', DE: 'Germany', IT: 'Italy', MT: 'Malta' };
   var NO_BOOKING = { LY: 1, SD: 1, YE: 1, SO: 1 };
   var ALIAS = { sevilla: 'seville', tanger: 'tangier', tangiers: 'tangier', jerez: 'jerez-de-la-frontera', djerba: 'djerba-houmt-souk', jerba: 'djerba-houmt-souk', 'houmt-souk': 'djerba-houmt-souk', makkah: 'mecca', tetuan: 'tetouan', chaouen: 'chefchaouen', jeddah: 'jeddah', jidda: 'jeddah', cordoba: 'cordoba' };
-  var VIATOR = { malaga: 'Malaga/d956-ttd', marbella: 'Marbella/d22304-ttd', cadiz: 'Cadiz/d22439-ttd', tarifa: 'Tarifa/d50288-ttd', gibraltar: 'Gibraltar/d50813-ttd', tangier: 'Tangier/d4388-ttd', luxor: 'Luxor/d826-ttd' };
-  var CARS = { malaga: 'spain/malaga', cadiz: 'spain/cadiz', 'jerez-de-la-frontera': 'spain/jerez', tangier: 'morocco/tangier', 'djerba-houmt-souk': 'tunisia/djerba' }, CARS_CC = { ES: 'spain', MA: 'morocco', TN: 'tunisia' };
+  var PAGES = data ? data.partners : {}, IDS = { stay22: cfg.stay22Aid, viator: cfg.viatorPid, discovercars: cfg.discoverCarsId, tourradar: cfg.tourRadarPartner };
   var SYM = { GBP: '£', EUR: '€', USD: '$', ZAR: 'R' };
 
   function $(sel, el) { return (el || document).querySelector(sel); }
@@ -125,46 +124,35 @@
     var p = stayParams(t); p.address = t.name + ', ' + (COUNTRY[t.cc] || ''); p.aid = cfg.stay22Aid; p.campaign = [cfg.campaign, 'e27_' + t.slug.replace(/-/g, '_')];
     return 'https://www.stay22.com/allez/roam?' + query(p);
   }
-  /* The TourRadar setting is either the utm_source value or a whole link copied from TourRadar, whose parameters are kept exactly as given. */
-  function tourUrl(id) {
-    var q = cfg.tourRadarPartner.replace(/^.*\?/, ''); if (q.indexOf('=') < 0) q = query({ utm_source: q });
-    return 'https://www.tourradar.com/t/' + id + '?' + q + (/(^|&)utm_campaign=/.test(q) ? '' : '&' + query({ utm_campaign: cfg.campaign }));
-  }
   function mapUrl(t) {
     var p = stayParams(t); p.aid = cfg.stay22Aid; p.campaign = cfg.campaign; p.zoom = 12; p.mapstyle = 'dark'; p.currency = currency;
     return 'https://www.stay22.com/embed/gm?' + query(p);
   }
-  function partnerLinks(t) {
-    if (NO_BOOKING[t.cc]) return [];
-    var car = CARS[t.slug] || (t.slug === 'ceuta' || t.slug === 'melilla' ? null : CARS_CC[t.cc]), out = [];
-    out.push({ who: 'stay22', id: cfg.stay22Aid, needs: 'Stay22 ID', label: 'See live room prices', main: true, href: roomUrl(t) });
-    if (VIATOR[t.slug]) out.push({ who: 'viator', id: cfg.viatorPid, needs: 'Viator ID', label: 'Day trips and tours', href: 'https://www.viator.com/' + VIATOR[t.slug] + '?' + query({ pid: cfg.viatorPid, mcid: cfg.viatorMcid, medium: 'link', campaign: cfg.campaign.replace(/_/g, '-') }) });
-    if (car) out.push({ who: 'discovercars', id: cfg.discoverCarsId, needs: 'Discover Cars ID', label: 'Hire a car', href: 'https://www.discovercars.com/' + car + '?' + query({ a_aid: cfg.discoverCarsId }) });
+  /* The calculator's partner links for the town chosen. The other pages carry theirs in the HTML, written by build.py, which makes the same ones. */
+  function partnerLinks(t, place) {
+    var out = [], car = t.slug in PAGES.cars ? PAGES.cars[t.slug] : PAGES.carsByCountry[t.cc];
+    function add(who, label, href) { if (IDS[who]) out.push(el('a', { class: 'btn' + (who === 'stay22' ? ' main' : ''), href: href, target: '_blank', rel: 'sponsored nofollow noopener', 'data-partner': who, 'data-place': place, text: label })); }
+    add('stay22', 'See live room prices', roomUrl(t));
+    if (PAGES.viator[t.slug]) add('viator', 'Day trips and tours', 'https://www.viator.com/' + PAGES.viator[t.slug] + '?' + query({ pid: cfg.viatorPid, mcid: cfg.viatorMcid, medium: 'link', campaign: cfg.campaign.replace(/_/g, '-') }));
+    if (car) add('discovercars', 'Hire a car', 'https://www.discovercars.com/' + car + '?' + query({ a_aid: cfg.discoverCarsId }));
     return out;
-  }
-  function partnerButton(l, place) {
-    if (l.id) return el('a', { class: 'btn' + (l.main ? ' main' : ''), href: l.href, target: '_blank', rel: 'sponsored nofollow noopener', 'data-partner': l.who, 'data-place': place, text: l.label });
-    return preview ? el('span', { class: 'btn off', text: l.label + ' (needs ' + l.needs + ')' }) : null;
   }
   function bookingBlock(t, place) {
     if (NO_BOOKING[t.cc]) return el('p', { class: 'small', text: 'We don’t show booking links for ' + COUNTRY[t.cc] + ' because governments including the UK warn against travel there. Check your own government’s advice.' });
-    var row = el('div', { class: 'btns' }), n = 0;
-    partnerLinks(t).forEach(function (l) { var b = partnerButton(l, place); if (b) { row.appendChild(b); n++; } });
-    if (!n) return null;
-    var box = el('div', { class: 'book-in' }, row);
-    if (cfg.stay22Aid || preview) {
-      var holder = el('div', { class: 'maphold' });
-      holder.appendChild(el('button', {
-        type: 'button', class: 'linkish', text: 'Load a live price map for ' + t.name, on: function () {
-          if (!cfg.stay22Aid) { holder.textContent = 'The live map appears here once the Stay22 ID is set.'; return; }
-          holder.textContent = ''; holder.appendChild(el('iframe', { src: mapUrl(t), title: 'Live room prices near ' + t.name + ' for the night of 1 August 2027', loading: 'lazy' }));
-          send({ event: 'map_load', path: location.pathname, place: place });
-        }
-      }));
-      holder.appendChild(el('span', { class: 'small', text: ' The map comes from Stay22, which may set cookies.' })); box.appendChild(holder);
-    }
-    box.appendChild(el('p', { class: 'small', text: 'We earn commission on bookings made through these links and the map.' }));
-    return box;
+    var links = partnerLinks(t, place); if (!links.length) return null;
+    var box = el('div', { class: 'book-in' }, el.apply(null, ['div', { class: 'btns' }].concat(links)), el('p', { class: 'small', text: 'We earn commission on bookings made through these links.' }));
+    addMap(box, t); return box;
+  }
+  /* The live map needs JavaScript, so it's added to a block of links here. Nothing loads from Stay22 until the visitor asks for it. */
+  function addMap(box, t) {
+    if (!cfg.stay22Aid) return;
+    var note = box.lastChild, holder = el('div', { class: 'maphold' }, el('button', {
+      type: 'button', class: 'linkish', text: 'Load a live price map for ' + t.name, on: function () {
+        holder.textContent = ''; holder.appendChild(el('iframe', { src: mapUrl(t), title: 'Live room prices near ' + t.name + ' for the night of 1 August 2027', loading: 'lazy' }));
+        send({ event: 'map_load', path: location.pathname });
+      }
+    }), el('span', { class: 'small', text: ' The map comes from Stay22, which may set cookies.' }));
+    box.insertBefore(holder, note); note.textContent = 'We earn commission on bookings made through these links and the map.';
   }
 
   /* Towns */
@@ -323,13 +311,9 @@
   function init() {
     all('.cur button').forEach(function (b) { b.addEventListener('click', function () { setCurrency(b.value); if (current) render(current); }); });
     initCalculator(); tips();
-    all('[data-book]').forEach(function (n) { var t = find(n.getAttribute('data-book')), b = t && bookingBlock(t, n.getAttribute('data-place') || 'guide'); if (b) n.appendChild(b); });
-    all('[data-tour]').forEach(function (n) {
-      var label = n.getAttribute('data-text') || 'See dates';
-      if (cfg.tourRadarPartner) n.appendChild(el('a', { class: 'btn', href: tourUrl(n.getAttribute('data-tour')), target: '_blank', rel: 'sponsored nofollow noopener', 'data-partner': 'tourradar', 'data-place': 'tours', text: label }));
-      else if (preview) n.appendChild(el('span', { class: 'btn off', text: label + ' (needs TourRadar ID)' }));
-    });
-    all('[data-contact]').forEach(function (n) { if (cfg.contactEmail) n.appendChild(el('a', { href: 'mailto:' + cfg.contactEmail, text: cfg.contactEmail })); else if (preview) n.textContent = '[contact email needed in config.js]'; else n.parentNode.hidden = true; });
+    /* The pages already have their links. Drop those of a partner whose ID has been blanked in config.js since the pages were built, then add the maps. */
+    all('[data-partner]').forEach(function (a) { if (!IDS[a.getAttribute('data-partner')]) a.remove(); });
+    all('[data-book]').forEach(function (n) { var t = find(n.getAttribute('data-book')); if (!$('[data-partner]', n)) n.remove(); else if (t) addMap(n, t); });
     var missing = [['Stay22', cfg.stay22Aid], ['Viator', cfg.viatorPid], ['Discover Cars', cfg.discoverCarsId], ['TourRadar', cfg.tourRadarPartner], ['contact email', cfg.contactEmail]].filter(function (p) { return !p[1]; }).map(function (p) { return p[0]; });
     if (preview && missing.length) document.body.insertBefore(el('p', { class: 'preview', text: 'Preview. Still to add in assets/config.js: ' + missing.join(', ') + '. Visitors won’t see this bar.' }), document.body.firstChild);
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-partner]'); if (a) send({ event: 'outbound_click', path: location.pathname, partner: a.getAttribute('data-partner'), place: a.getAttribute('data-place') }); }, true);
